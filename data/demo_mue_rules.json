@@ -1,0 +1,29 @@
+[
+  {
+    "rule_id": "DEMO-MUE-001",
+    "setting": "practitioner",
+    "code": "DEMO300",
+    "value": 2,
+    "mai": "1",
+    "start": "2026-01-01",
+    "end": "2026-03-31"
+  },
+  {
+    "rule_id": "DEMO-MUE-002",
+    "setting": "practitioner",
+    "code": "DEMO400",
+    "value": 3,
+    "mai": "2",
+    "start": "2026-01-01",
+    "end": "2026-03-31"
+  },
+  {
+    "rule_id": "DEMO-MUE-003",
+    "setting": "practitioner",
+    "code": "DEMO700",
+    "value": 4,
+    "mai": "3",
+    "start": "2026-01-01",
+    "end": "2026-03-31"
+  }
+]

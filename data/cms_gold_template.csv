@@ -1,0 +1,2 @@
+case_id,category,setting,claim_id,line_no,beneficiary_id,provider_id,code,date_of_service,units,modifiers,expected_edit,expected_status,expected_rule_id,official_cms_source,reviewer_initials,rationale
+EX-001,ptp_ccmi0,practitioner,CLM-01,2,BENE-01,PROV-01,REPLACE_COL2,2026-02-10,1,,PTP,flag,REPLACE_RULE_ID,CMS NCCI PTP Table / Policy Manual,TBD,Example template for certified coder review

@@ -1,0 +1,6 @@
+claim_id,line_no,beneficiary_id,provider_id,setting,code,date_of_service,units,modifiers
+CLM100,1,BENE01,PROV01,practitioner,DEMO100,2026-02-10,1,
+CLM100,2,BENE01,PROV01,practitioner,DEMO200,2026-02-10,1,
+CLM101,1,BENE01,PROV01,practitioner,DEMO300,2026-02-10,3,
+CLM102,1,BENE01,PROV01,practitioner,DEMO400,2026-02-10,2,
+CLM103,1,BENE01,PROV01,practitioner,DEMO400,2026-02-10,2,

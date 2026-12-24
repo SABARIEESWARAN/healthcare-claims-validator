@@ -1,0 +1,27 @@
+{
+  "dataset_label": "SYNTHETIC_GOLD_TEST_SET",
+  "cms_validated": false,
+  "case_count": 360,
+  "ptp": {
+    "tp": 71,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "mue": {
+    "tp": 90,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "review_required_accuracy": 1.0,
+  "not_evaluated_accuracy": 1.0,
+  "invalid_input_rejection_rate": 1.0,
+  "failure_count": 0,
+  "failures": [],
+  "disclaimer": "Measured on a synthetic 360-case suite testing deterministic engine semantics. Do NOT present these figures as official CMS coding accuracy."
+}

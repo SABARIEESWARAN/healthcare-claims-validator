@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClaimGuard AI · Payment Integrity Platform</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ClaimGuard <span>AI</span></h1>
+      <p>Payment Integrity · Deterministic NCCI PTP &amp; MUE Platform</p>
+    </div>
+    <div class="header-right">
+      <div id="health" class="pill">Connecting…</div>
+      <div id="authStatus" class="auth-box">
+        <span id="userBadge">Signed out</span>
+        <button id="loginToggleBtn" class="secondary small">Sign in</button>
+        <button id="logoutBtn" class="secondary small hidden">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="loginPanel" class="login-drawer hidden">
+    <form id="loginForm" class="login-form">
+      <input id="loginUser" placeholder="Username (editor / approver / admin)" required>
+      <input id="loginPass" type="password" placeholder="Password" required>
+      <button type="submit">Sign in</button>
+      <span id="loginMsg" class="muted">Demo accounts: <code>editor/editor123</code>, <code>approver/approver123</code>, <code>admin/admin123</code></span>
+    </form>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="validate">Validate Claims</button>
+    <button class="tab" data-tab="history">History</button>
+    <button class="tab" data-tab="rules">Rule Explorer</button>
+    <button class="tab" data-tab="editor">Rule Editor &amp; AI Draft</button>
+    <button class="tab" data-tab="releases">Releases &amp; CMS Import</button>
+    <button class="tab" data-tab="eval">Evaluation &amp; Benchmarks</button>
+    <button class="tab" data-tab="audit">Audit Log</button>
+  </nav>
+
+  <main>
+    <div class="warning">
+      <b>Data integrity notice:</b> Default bundled rules/claims are synthetic (<code>SYNTHETIC_DEMO</code>) and <b>not CMS-validated</b>.
+      CMS imports require independent verification and two-person approval before activation. Never upload PHI.
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">DETERMINISTIC · EXPLAINABLE · TIME-AWARE · V3.0</p>
+          <h2>High-throughput claims validation with safe quarterly governance.</h2>
+          <p>Validate PTP &amp; MUE edits by date of service, inspect MAI 3 clinical reviews and coverage gaps, stage official CMS files, simulate rule impact, and track audit history.</p>
+        </div>
+        <div class="hero-stat">
+          <strong id="release">—</strong>
+          <small id="releaseMeta">Active release</small>
+        </div>
+      </div>
+
+      <section class="metrics">
+        <article><small>Active PTP Rules</small><strong id="ptpCount">—</strong></article>
+        <article><small>Active MUE Rules</small><strong id="mueCount">—</strong></article>
+        <article><small>Evaluations Run</small><strong id="evalCount">—</strong></article>
+        <article><small>CMS Validated</small><strong id="cmsValidated">No</strong></article>
+      </section>
+
+      <div class="columns">
+        <section class="panel">
+          <p class="eyebrow">OPERATIONAL MONITORING</p>
+          <h3>Drift &amp; anomaly signals</h3>
+          <div id="monitoringBox" class="muted">Loading monitoring…</div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">LATEST MEASURED RESULTS</p>
+          <h3>Gold set &amp; throughput</h3>
+          <div id="overviewBench" class="muted">Loading reports…</div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VALIDATE -->
+    <section class="tab-panel" id="tab-validate">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">CLAIM BATCH VALIDATION</p>
+            <h3>Evaluate claim lines (JSON or CSV)</h3>
+          </div>
+          <button id="sampleBtn" class="secondary">Load sample batch</button>
+        </div>
+        <textarea id="claims" spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="runBtn">Run validation</button>
+          <label class="inline-check"><input id="batchComplete" type="checkbox"> Batch complete</label>
+          <label class="inline-check"><input id="autoSelectRelease" type="checkbox"> Auto-select quarterly release by DOS</label>
+          <a href="/api/demo-dataset" class="link">Sample CSV ↗</a>
+          <a href="/api/rules/ptp-file" class="link">PTP JSON ↗</a>
+          <a href="/api/rules/mue-file" class="link">MUE JSON ↗</a>
+        </div>
+        <div class="upload-row">
+          <label class="file-label">Upload claim CSV: <input id="csvFile" type="file" accept=".csv"></label>
+          <button id="runCsvBtn" class="secondary">Validate CSV</button>
+        </div>
+        <div id="error" class="error"></div>
+        <div id="results"></div>
+      </section>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="tab-panel" id="tab-history">
+      <section class="panel">
+        <p class="eyebrow">EVALUATION AUDIT</p>
+        <h3>Recent claim evaluations</h3>
+        <div class="columns">
+          <div id="history" class="history"></div>
+          <div id="historyDetail" class="detail-box muted">Select an evaluation run to inspect line-level results.</div>
+        </div>
+      </section>
+    </section>
+
+    <!-- RULES -->
+    <section class="tab-panel" id="tab-rules">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">ACTIVE SNAPSHOT</p>
+            <h3>Rule explorer &amp; coverage</h3>
+          </div>
+          <div class="search-bar">
+            <input id="ruleSearch" placeholder="Search code or rule ID…">
+            <button id="ruleSearchBtn" class="secondary">Search</button>
+          </div>
+        </div>
+        <div id="coverageInfo" class="muted">Loading…</div>
+        <div id="activeRules" class="result"></div>
+      </section>
+    </section>
+
+    <!-- EDITOR -->
+    <section class="tab-panel" id="tab-editor">
+      <div class="columns">
+        <section class="panel">
+          <p class="eyebrow">SMART RULE EDITOR</p>
+          <h3>Create draft rule</h3>
+          <form id="draftForm">
+            <label>Rule type
+              <select id="ruleType"><option value="PTP">PTP</option><option value="MUE">MUE</option></select>
+            </label>
+            <label>Rule ID<input id="ruleId" required placeholder="DRAFT-001"></label>
+            <label>Setting
+              <select id="setting"><option>practitioner</option><option>outpatient</option><option>dme</option></select>
+            </label>
+            <label>Column 1 / Code<input id="code" required placeholder="DEMO001"></label>
+            <label class="ptp-field">Column 2 (PTP)<input id="column2" placeholder="DEMO002"></label>
+            <label class="ptp-field">CCMI (PTP)
+              <select id="ccmi"><option value="0">0</option><option value="1">1</option><option value="9">9</option></select>
+            </label>
+            <label class="mue-field hidden">Threshold (MUE)<input id="value" type="number" min="0" value="1"></label>
+            <label class="mue-field hidden">MAI (MUE)
+              <select id="mai"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+            </label>
+            <button type="submit">Save draft &amp; check conflicts</button>
+          </form>
+          <div id="draftMsg" class="status-msg"></div>
+
+          <div class="divider"></div>
+          <p class="eyebrow">OPTIONAL V3.0 ASSISTANT (DRAFT ONLY)</p>
+          <h3>Natural-language rule drafting</h3>
+          <textarea id="aiPrompt" class="short-ta" placeholder="Example: PTP practitioner between DEMO800 and DEMO900 CCMI 1 effective 2026-04-01"></textarea>
+          <div class="actions">
+            <button id="aiDraftBtn" class="secondary">Generate draft payload</button>
+          </div>
+          <div id="aiDraftOut" class="muted"></div>
+        </section>
+
+        <section class="panel">
+          <p class="eyebrow">GOVERNANCE QUEUE</p>
+          <h3>Saved drafts &amp; two-person review</h3>
+          <p class="muted">Approvers cannot approve drafts they authored. Sign in as <code>approver</code> or <code>admin</code> to review.</p>
+          <div id="drafts" class="history"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- RELEASES -->
+    <section class="tab-panel" id="tab-releases">
+      <div class="columns">
+        <section class="panel">
+          <p class="eyebrow">CMS FILE INTEGRATION (V2.2)</p>
+          <h3>Import official CMS MUE / PTP release</h3>
+          <p class="muted">Parses cp1252 CMS CSV/TXT files with AMA preamble &amp; SHA-256 provenance. Staged only; never alters the active release without approval.</p>
+          <form id="cmsImportForm">
+            <label>Release ID<input id="cmsRelId" required placeholder="CMS-2027-Q1-PRA"></label>
+            <label>Setting<select id="cmsSetting"><option>practitioner</option><option>outpatient</option><option>dme</option></select></label>
+            <label>Effective start<input id="cmsStart" type="date" value="2027-01-01" required></label>
+            <label>Effective end<input id="cmsEnd" type="date" value="2027-03-31" required></label>
+            <label>MUE CSV file<input id="cmsMueFile" type="file" accept=".csv" required></label>
+            <label>PTP TXT file (optional)<input id="cmsPtpFile" type="file" accept=".txt"></label>
+            <label class="inline-check"><input id="cmsPtpDelta" type="checkbox"> PTP file is quarterly delta (3-column)</label>
+            <label>Source URL<input id="cmsSourceUrl" placeholder="https://www.cms.gov/..."></label>
+            <button type="submit">Stage CMS release</button>
+          </form>
+          <div id="cmsImportMsg" class="status-msg"></div>
+        </section>
+
+        <section class="panel">
+          <p class="eyebrow">RELEASE REGISTRY (V2.3)</p>
+          <h3>Staged, approved &amp; active releases</h3>
+          <div id="releasesList" class="history"></div>
+          <div id="releaseActionOut" class="detail-box muted">Diff, simulation, and governance results appear here.</div>
+        </section>
+      </div>
+    </section>
+
+    <!-- EVAL & BENCHMARKS -->
+    <section class="tab-panel" id="tab-eval">
+      <div class="columns">
+        <section class="panel">
+          <p class="eyebrow">GOLD-STANDARD ACCURACY (V2.5)</p>
+          <h3>Precision, recall &amp; classification report</h3>
+          <div id="goldReport" class="muted">Loading…</div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">END-TO-END PERFORMANCE (V2.6)</p>
+          <h3>Throughput &amp; memory benchmark</h3>
+          <div id="benchReport" class="muted">Loading…</div>
+        </section>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="tab-panel" id="tab-audit">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">TRACEABILITY</p>
+            <h3>Immutable audit log</h3>
+          </div>
+          <button id="backupBtn" class="secondary">Backup SQLite DB (Admin)</button>
+        </div>
+        <div id="backupMsg" class="status-msg"></div>
+        <div id="auditTable" class="result"></div>
+      </section>
+    </section>
+
+    <footer>ClaimGuard AI · v3.0.0-demo · Deterministic decisions · Human oversight required</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
