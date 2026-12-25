@@ -1,4 +1,4 @@
-# ClaimGuard AI — Full-Stack Payment Integrity Platform (v3.0.0-demo)
+# ClaimGuard AI — Full-Stack Payment Integrity Platform (demo)
 
 A deterministic, explainable, time-aware healthcare claims validation platform built with **FastAPI + Python stdlib rules engine + SQLite governance/audit store + multi-tab browser UI**.
 
@@ -64,7 +64,7 @@ app/
   store.py       — SQLite persistence, migrations, audit logs, users, online backup()
   assistant.py   — Safe offline NL-to-RuleDraft parser & diff/impact summarizers (non-authoritative)
   monitoring.py  — Statistical drift/anomaly alerts (fixed thresholds + robust MAD z-score)
-  main.py        — FastAPI v3.0.0-demo backend serving all API routes + dashboard
+  main.py        — FastAPI demo backend serving all API routes + dashboard
 static/          — Zero-CDN multi-tab HTML/CSS/JS dashboard
 scripts/         — evaluate_gold.py (360 synthetic cases) & benchmark.py (10k–1M end-to-end)
 data/            — Synthetic demo rules/claims, gold set JSON, CMS coder-review template CSV
@@ -78,14 +78,14 @@ tests/           — test_engine.py, test_api.py, test_v3_features.py
 3. Re-run `scripts/benchmark.py` on the target submission laptop and stress-test concurrent API workers.
 4. Disable `CLAIMGUARD_DEMO_AUTH`, set `CLAIMGUARD_SECRET`, migrate SQLite to PostgreSQL if multi-instance deployment is required, and place behind TLS/SSO.
 
-## v3.1 security changes
+## security changes
 - Release IDs are immutable; approval needs a staged release; rollback needs a previously activated one.
 - Claims are only evaluated against activated releases. Use simulate to preview others.
 - Evaluation, history, audit, rules and drafts require login.
 - With `CLAIMGUARD_DEMO_AUTH=0`: set `CLAIMGUARD_SECRET`, then create users with `scripts/manage_users.py`. Demo accounts are refused.
 - With several workers, set `CLAIMGUARD_SECRET` so tokens work on all of them.
 
-## v3.2 changes
+## changes
 - A CMS import is treated as a partial PTP table: codes outside its column-one range are `not_evaluated`.
 - Upload limit is 80 MB (`CLAIMGUARD_MAX_UPLOAD_MB`). One PTP file per release; the full-table reader is untested on real CMS files.
 - The measured results above are from v3.0. Rerun tests and benchmark on your own machine.
